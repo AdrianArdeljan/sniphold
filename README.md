@@ -12,17 +12,20 @@ SnipHold runs from the menu bar. No account, background recording, ads, tracking
 
 ## Build and open
 
-Use macOS 14.2 or later and Xcode with Swift 5.10 or newer. Open Xcode once to finish setup. There are no external package dependencies.
+Use macOS 14.2 or later with Swift 5.10 or newer. To try SnipHold, you can use Apple’s free Command Line Tools. Full Xcode works too.
 
-Clone the repository or unpack a copy of the source. Open Terminal in the SnipHold folder containing `Package.swift` and run the following commands.
+1. [Download the Beta 2 source ZIP](https://github.com/AdrianArdeljan/sniphold/archive/refs/tags/v1.0.0-beta.2.zip) and unzip it. If you already have the source, use that folder.
+2. Open **Terminal**. If you don’t have Apple’s developer tools, run `xcode-select --install` and wait for the installer to finish. If you use Xcode, open it once to finish setup.
+3. In Terminal, type `cd` followed by a space. Drag the unzipped folder containing `Package.swift` from Finder into Terminal, then press Return.
+4. Copy this command into Terminal and press Return.
 
 ```sh
-swift test
-bash Scripts/build.sh
-open dist/SnipHold.app
+bash Scripts/build.sh && open dist/SnipHold.app
 ```
 
-The script builds and signs SnipHold for local use. To keep it in Applications, quit any running copy and drag `dist/SnipHold.app` into your Applications folder.
+The first build can take a few minutes. The script signs the app for local use and the command opens it when the build succeeds. To keep SnipHold in Applications, quit it and drag `SnipHold.app` from the `dist` folder into Applications.
+
+**Running tests?** Use full Xcode for `swift test`. The standalone Command Line Tools can build the app but may lack XCTest.
 
 ## Pin your first screenshot
 
