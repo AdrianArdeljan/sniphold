@@ -6,6 +6,8 @@ SnipHold is a free, open-source screenshot tool for macOS. Capture a disappearin
 
 ![SnipHold covers a fictional email, points to error E17 and pins the image beside a bug report.](docs/sniphold-demo.gif)
 
+[Watch the four-minute walkthrough on YouTube](https://www.youtube.com/watch?v=Zi_wRtRI9-E) to see how to capture a disappearing error and paste the marked screenshot into a bug report.
+
 SnipHold runs from the menu bar. No account, background recording, ads, tracking, subscriptions or paid features.
 
 ## Build and open
