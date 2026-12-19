@@ -73,7 +73,9 @@ The tests use synthetic images, an offscreen editor window and a private pastebo
 
 ## Support
 
-SnipHold is free and always will be. If it helps you write a better bug report, tell a teammate about it. Support is always optional and every feature is included.
+SnipHold is free and always will be. Every feature is included. If it saves you time, share it with a teammate or leave an optional tip.
+
+**[🍺 Buy me a beer](https://ko-fi.com/adrianardeljan)**
 
 ## License
 
