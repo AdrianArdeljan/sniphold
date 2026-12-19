@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>local.sniphold.capture</string>
+    <key>CFBundleName</key><string>SnipHold</string>
+    <key>CFBundleDisplayName</key><string>SnipHold</string>
+    <key>CFBundleExecutable</key><string>SnipHold</string>
+    <key>CFBundleIconFile</key><string>SnipHold.icns</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSScreenCaptureUsageDescription</key><string>SnipHold captures the screen when you request a screenshot so you can select and annotate an area.</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+</dict></plist>

@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+
+# Local credentials and development settings
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+xcuserdata/

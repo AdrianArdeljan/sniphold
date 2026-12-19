@@ -1,0 +1,80 @@
+# SnipHold
+
+**Capture it. Keep it in sight.**
+
+SnipHold is a free, open-source screenshot tool for macOS. Capture a disappearing error, cover private details and draw an arrow. Press **F** to keep the screenshot above your other windows while you write a bug report.
+
+![SnipHold covers a fictional email, points to error E17 and pins the image beside a bug report.](docs/sniphold-demo.gif)
+
+SnipHold runs from the menu bar. No account, background recording, ads, tracking, subscriptions or paid features.
+
+## Build and open
+
+Use macOS 14.2 or later and Xcode with Swift 5.10 or newer. Open Xcode once to finish setup. There are no external package dependencies.
+
+Clone the repository or unpack a copy of the source. Open Terminal in the SnipHold folder containing `Package.swift` and run the following commands.
+
+```sh
+swift test
+bash Scripts/build.sh
+open dist/SnipHold.app
+```
+
+The script builds and signs SnipHold for local use. To keep it in Applications, quit any running copy and drag `dist/SnipHold.app` into your Applications folder.
+
+## Pin your first screenshot
+
+1. Open SnipHold and choose **Try Sample**. If the welcome window is closed, click the viewfinder in the menu bar and choose **Welcome to SnipHold** to reopen it.
+2. Press **A** and drag to draw an arrow. Press **F** to pin the marked area above your other windows.
+3. Drag the pin to move it, scroll to zoom or double-click to close it.
+
+The sample, **Open Image…** and **Edit Clipboard Image** work without screen capture permission.
+
+## Capture your screen
+
+Choose **Capture Area** from the menu bar or press **⇧⌘2**. If the shortcut is taken, SnipHold tries another preset and displays the active shortcut on the welcome screen. Change it or turn it off in **Capture Shortcut**.
+
+On your first capture, allow SnipHold in **System Settings → Privacy & Security → Screen & System Audio Recording**. Quit and reopen SnipHold if macOS asks. A locally signed rebuild may need permission again. SnipHold captures a still image only when you request one.
+
+## Select and annotate
+
+Drag on one display. The readout shows the final pixel dimensions. Start a new selection outside the existing one, or use the pointer tool to drag its handles. Moving the crop keeps annotations in place on the underlying image. Drag a mark with the pointer to move it. Click a mark and press Delete to remove it. Delete leaves other marks alone when nothing is selected. Press Return to finish typing a label.
+
+| Control | Action |
+| --- | --- |
+| ⌘A | Select the entire display or image |
+| V | Move the crop or a mark |
+| P, L, A | Pen, line, arrow |
+| R, O | Rectangle, ellipse |
+| H, T, N | Highlighter, text, numbered step |
+| B | Cover an area in opaque black |
+| C or right-click | Change color and thickness for new marks |
+| Shift while drawing | Constrain lines and arrows to 45° steps, draw squares or circles |
+| Arrow keys, with Shift for larger steps | Nudge the crop or selected mark |
+| ⌘Z, ⇧⌘Z | Undo and redo markup |
+| Tab | Hide or reveal the toolbar |
+| ⌘C or Return | Copy the crop with its marks |
+| ⌘S, ⇧⌘S | Save PNG or JPEG |
+| ⌘P | Print |
+| F | Pin the result above other windows |
+| Esc | Dismiss text input or cancel capture |
+
+Right-click a pin to save or copy it. **Close All Pins** is in the menu bar.
+
+The Share button opens the macOS share picker. No screenshot is uploaded automatically. Only the final crop and visible marks are exported. SnipHold has no built-in upload service, public links or web image search.
+
+## Test previews
+
+The tests use synthetic images, an offscreen editor window and a private pasteboard. To save welcome, editor and output previews after the first build, run `SNIPHOLD_PREVIEWS="$PWD/.build" swift test --filter EditorTests`. Real screen capture requires a logged-in session and permission.
+
+## Help improve SnipHold
+
+[Report a bug or contribute a change](CONTRIBUTING.md). Use fictional data for examples. Please report potential privacy issues [privately](SECURITY.md).
+
+## Support
+
+SnipHold is free and always will be. If it helps you write a better bug report, tell a teammate about it. Support is always optional and every feature is included.
+
+## License
+
+[MIT](LICENSE) © 2026 Adrian Ardeljan
