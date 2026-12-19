@@ -25,7 +25,7 @@ import ScreenCaptureKit
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        installEditMenu()
+        installMainMenu()
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         status.button?.image = .glyph("viewfinder", size: 17, bold: true)
         status.button?.image?.isTemplate = true
@@ -56,10 +56,12 @@ import ScreenCaptureKit
         if !windows.isEmpty && !modal { closeEditors() }
     }
 
-    private func installEditMenu() {
+    private func installMainMenu() {
         let main = NSMenu()
         let appMenu = NSMenu()
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = appMenu
+        appMenu.addItem(withTitle: "About SnipHold", action: #selector(showAbout), keyEquivalent: "").target = self
+        appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Quit SnipHold", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let edit = NSMenu(title: "Edit")
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
@@ -77,10 +79,11 @@ import ScreenCaptureKit
         status.button?.image?.isTemplate = true
     }
 
+    private var busy: Bool { captureTask != nil || !windows.isEmpty || modal }
+
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         menu.autoenablesItems = false
-        let busy = captureTask != nil || !windows.isEmpty || modal
         @discardableResult func entry(_ label: String, _ icon: String, _ action: Selector, enabled: Bool = true) -> NSMenuItem {
             let item = menu.addItem(withTitle: label, action: action, keyEquivalent: "")
             item.target = self
@@ -110,7 +113,8 @@ import ScreenCaptureKit
             item.tag = i
             item.state = (hotKey.index ?? -1) == i ? .on : .off
         }
-        entry("Welcome to SnipHold", "info.circle", #selector(showWelcome), enabled: !busy)
+        entry("Welcome to SnipHold", "hand.wave", #selector(showWelcome), enabled: !busy)
+        entry("About SnipHold", "info.circle", #selector(showAbout), enabled: !busy)
         menu.addItem(.separator())
         entry("Quit SnipHold", "power", #selector(quit))
     }
@@ -126,6 +130,29 @@ import ScreenCaptureKit
         defaults.set(sender.tag, forKey: "shortcut")
         updateStatus()
         if welcome?.isVisible == true { showWelcome() }
+    }
+
+    static var aboutCredits: NSAttributedString {
+        let style = NSMutableParagraphStyle()
+        style.alignment = .center
+        style.lineBreakStrategy = .standard
+        style.paragraphSpacing = 6
+        let credits = NSMutableAttributedString(string: "🍺 Buy me a beer", attributes: [
+            .link: URL(string: "https://ko-fi.com/adrianardeljan")!,
+            .font: NSFont.systemFont(ofSize: 13, weight: .medium),
+            .paragraphStyle: style
+        ])
+        credits.append(NSAttributedString(
+            string: "\nSnipHold is free and always will be.\nIf it saves you time, you can support its development.",
+            attributes: [.font: NSFont.systemFont(ofSize: 12), .foregroundColor: NSColor.labelColor, .paragraphStyle: style]
+        ))
+        return credits
+    }
+
+    @objc private func showAbout() {
+        guard !busy else { return }
+        NSApp.activate()
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: Self.aboutCredits])
     }
 
     @objc private func showWelcome() {

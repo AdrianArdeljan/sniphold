@@ -69,6 +69,18 @@ import XCTest
 }
 
 extension EditorTests {
+    func testAboutPanelLinksOnlyTheOptionalTip() {
+        let credits = App.aboutCredits
+        var links: [String] = []
+        credits.enumerateAttribute(.link, in: NSRange(location: 0, length: credits.length)) { value, range, _ in
+            guard let value else { return }
+            XCTAssertEqual((value as? URL)?.absoluteString, "https://ko-fi.com/adrianardeljan")
+            links.append(credits.attributedSubstring(from: range).string)
+        }
+        XCTAssertEqual(links, ["🍺 Buy me a beer"])
+        XCTAssertTrue(credits.string.contains("SnipHold is free and always will be."))
+    }
+
     func testWelcomeShortcuts() {
         _ = NSApplication.shared
         let content = Welcome(shortcut: nil)

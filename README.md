@@ -79,6 +79,8 @@ SnipHold is free and always will be. Every feature is included. If it saves you 
 
 **[🍺 Buy me a beer](https://ko-fi.com/adrianardeljan)**
 
+You can also find this link in the menu bar under **About SnipHold**.
+
 ## License
 
 [MIT](LICENSE) © 2026 Adrian Ardeljan
