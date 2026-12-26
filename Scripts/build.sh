@@ -11,6 +11,7 @@ cp Resources/Info.plist "$app/Contents/Info.plist"
 swift Scripts/Icon.swift ".build/$name.iconset"
 iconutil -c icns ".build/$name.iconset" -o "$app/Contents/Resources/$name.icns"
 plutil -lint "$app/Contents/Info.plist"
-codesign --force --sign - "$app"
+# Ad hoc by default. A signing certificate keeps macOS permissions valid across rebuilds.
+codesign --force --sign "${SNIPHOLD_SIGN_IDENTITY:--}" "$app"
 codesign --verify --strict --verbose=2 "$app"
 printf 'Built %s/%s\n' "$PWD" "$app"

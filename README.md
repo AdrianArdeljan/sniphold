@@ -39,7 +39,15 @@ The sample, **Open Image…** and **Edit Clipboard Image** work without screen c
 
 Choose **Capture Area** from the menu bar or press **⇧⌘2**. If the shortcut is taken, SnipHold tries another preset and displays the active shortcut on the welcome screen. Change it or turn it off in **Capture Shortcut**.
 
-On your first capture, allow SnipHold in **System Settings → Privacy & Security → Screen & System Audio Recording**. Quit and reopen SnipHold if macOS asks. A locally signed rebuild may need permission again. SnipHold captures a still image only when you request one.
+On your first capture, allow SnipHold in **System Settings → Privacy & Security → Screen & System Audio Recording**. Quit and reopen SnipHold if macOS asks. SnipHold captures a still image only when you request one.
+
+**Still asked for permission when SnipHold is already turned on?** By default, each changed build looks like a new app to macOS, so the old permission stops working. Quit SnipHold, run this command in Terminal, then reopen SnipHold and allow access again.
+
+```sh
+tccutil reset ScreenCapture local.sniphold.capture
+```
+
+If you rebuild often and have a code signing certificate, use it to keep the permission across rebuilds. Run `security find-identity -v -p codesigning` to find its name, then build with `SNIPHOLD_SIGN_IDENTITY="certificate name" bash Scripts/build.sh`. Allow access once more after switching to the certificate. This option works with the latest source from `main`, not the Beta 2 ZIP.
 
 ## Select and annotate
 
